@@ -5,7 +5,7 @@ apply plugin: 'kotlin-android'
 android {
     compileSdk 36
     defaultConfig {
-        applicationId "com.tac.Weathercast"
+        applicationId "com.toa.s.weather"
         minSdk 28
         //noinspection ExpiringTargetSdkVersion
         targetSdk 36
@@ -27,7 +27,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
-    namespace 'com.tac.Weathercast'
+    namespace 'com.tac.weathercast'
     lint {
         disable 'MissingTranslation'
     }

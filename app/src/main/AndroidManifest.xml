@@ -10,7 +10,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
-        android:name="com.tac.Weathercast.CustomFontApp"
+        android:name="com.tac.weathercast.CustomFontApp"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Weathercast"
@@ -22,9 +22,9 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id"/>
 
-        <activity android:name="com.tac.Weathercast.activities.LoadingActivity" />
+        <activity android:name="com.tac.weathercast.activities.LoadingActivity" />
         <activity
-            android:name="com.tac.Weathercast.activities.SplashActivity"
+            android:name="com.tac.weathercast.activities.SplashActivity"
             android:exported="true"
 
             android:theme="@style/Theme.AppCompat.Light.NoActionBar">
@@ -35,20 +35,20 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.tac.Weathercast.activities.FirstActivity"
+            android:name="com.tac.weathercast.activities.FirstActivity"
 
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
-            android:name="com.tac.Weathercast.activities.MainActivity"
+            android:name="com.tac.weathercast.activities.MainActivity"
             android:label="@string/app_name"
 
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name="com.tac.Weathercast.activities.SettingsActivity"
+            android:name="com.tac.weathercast.activities.SettingsActivity"
             android:theme="@style/AppTheme" />
 
         <receiver
-            android:name="com.tac.Weathercast.widgets.ExtensiveWidgetProvider"
+            android:name="com.tac.weathercast.widgets.ExtensiveWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -59,7 +59,7 @@
                 android:resource="@xml/extensive_widget" />
         </receiver>
         <receiver
-            android:name="com.tac.Weathercast.widgets.TimeWidgetProvider"
+            android:name="com.tac.weathercast.widgets.TimeWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -70,7 +70,7 @@
                 android:resource="@xml/time_widget" />
         </receiver>
         <receiver
-            android:name="com.tac.Weathercast.widgets.SimpleWidgetProvider"
+            android:name="com.tac.weathercast.widgets.SimpleWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -82,7 +82,7 @@
         </receiver>
 
         <service
-            android:name="com.tac.Weathercast.widgets.DashClockWeatherExtension"
+            android:name="com.tac.weathercast.widgets.DashClockWeatherExtension"
             android:exported="true"
             android:icon="@drawable/ic_cloud_white_24dp"
             android:label="@string/app_name"
@@ -103,23 +103,23 @@
         </service>
 
         <receiver
-            android:name="com.tac.Weathercast.AlarmReceiver"
+            android:name="com.tac.weathercast.AlarmReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+<!--                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />-->
             </intent-filter>
         </receiver>
 
         <activity
-            android:name="com.tac.Weathercast.activities.GraphActivity"
+            android:name="com.tac.weathercast.activities.GraphActivity"
             android:label="@string/action_graphs"
-            android:parentActivityName="com.tac.Weathercast.activities.MainActivity"
+            android:parentActivityName="com.tac.weathercast.activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar" />
 
         <provider
-            android:name="com.tac.Weathercast.utils.StubContentProvider"
-            android:authorities="com.tac.Weathercast.authority"
+            android:name="com.tac.weathercast.utils.StubContentProvider"
+            android:authorities="com.tac.weathercast.authority"
             android:exported="false" />
 
     </application>
