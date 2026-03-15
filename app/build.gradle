@@ -9,7 +9,7 @@ android {
         minSdk 28
         //noinspection ExpiringTargetSdkVersion
         targetSdk 36
-        versionCode 5
+        versionCode 1
         versionName "1.1"
         multiDexEnabled true
     }
@@ -35,7 +35,7 @@ android {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
-    implementation 'androidx.appcompat:appcompat:1.7.1'
+//    implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'com.google.android.material:material:1.13.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.cardview:cardview:1.0.0'
@@ -54,7 +54,21 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:25.0.0'
 
     // Coroutines
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
     // Preferences
-    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+
+
+
+//    Facebook App Links for attribution
+    implementation("com.facebook.android:facebook-applinks:18.0.2")
+    implementation("com.facebook.android:audience-network-sdk:6.19.0")
+// TopOn
+    implementation("com.google.android.gms:play-services-basement:18.4.0")
+    implementation("com.anythink.sdk:core-tpn:6.4.69")
+    implementation("com.anythink.sdk:interstitial-tpn:6.4.69")
+    implementation("androidx.appcompat:appcompat:1.1.0")
+    implementation("androidx.browser:browser:1.4.0")
+    implementation("com.anythink.sdk:adapter-tpn-facebook:6.4.69")
+    implementation("androidx.annotation:annotation:1.0.0")
 }

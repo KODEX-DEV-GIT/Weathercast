@@ -2,7 +2,7 @@
 
 package com.tac.weathercast.tasks
 
-import android.app.ProgressDialog
+import com.tac.weathercast.utils.LoadingDialog
 import android.content.Context
 import android.text.TextUtils
 import android.util.Log
@@ -30,7 +30,7 @@ import java.util.Locale
 abstract class GenericRequestTask(
     protected var context: Context,
     protected var activity: MainActivity,
-    protected var progressDialog: ProgressDialog,
+    protected var progressDialog: LoadingDialog,
 ) {
     open var loading: Int = 0
     private var job: Job? = null

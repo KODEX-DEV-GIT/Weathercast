@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="apiKey" translatable="false">"4bae31b7fd7ff07e795d544f0140725f"</string>
+
+    <!-- AdMob Test IDs -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-4239528192908800~4917063250</string>
+    <string name="admob_banner_id" translatable="false">ca-app-pub-4239528192908800/2802400768</string>
+    <string name="admob_interstitial_id" translatable="false">ca-app-pub-4239528192908800/4815288180</string>
+
+    <string name="facebook_app_id">1314828660476900</string>
+    <string name="facebook_client_token">7d60fcb93ed0fb3938018738eea5608f</string>
 </resources>

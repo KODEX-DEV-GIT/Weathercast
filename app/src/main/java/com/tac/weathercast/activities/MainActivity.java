@@ -2,7 +2,7 @@ package com.tac.weathercast.activities;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.ProgressDialog;
+import com.tac.weathercast.utils.LoadingDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -119,7 +119,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     private View appView;
     private LinearLayout peekLayout;
     private LocationManager locationManager;
-    private ProgressDialog progressDialog;
+    private LoadingDialog progressDialog;
     private int theme;
     private boolean widgetTransparent;
     private boolean destroyed = false;
@@ -159,7 +159,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
         setContentView(R.layout.activity_scrolling);
 
         appView = findViewById(R.id.viewApp);
-        progressDialog = new ProgressDialog(MainActivity.this);
+        progressDialog = new LoadingDialog(MainActivity.this);
         // Load toolbar
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -918,7 +918,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
         } else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ||
                 locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            progressDialog = new ProgressDialog(this, R.style.CustomDialogTheme);
+            progressDialog = new LoadingDialog(this, R.style.CustomDialogTheme);
             progressDialog.setMessage(getString(R.string.getting_location));
             progressDialog.setCancelable(false);
             progressDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.dialog_cancel), new DialogInterface.OnClickListener() {
@@ -1012,7 +1012,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     }
 
     class TodayWeatherTask extends GenericRequestTask {
-        public TodayWeatherTask(Context context, MainActivity activity, ProgressDialog progressDialog) {
+        public TodayWeatherTask(Context context, MainActivity activity, LoadingDialog progressDialog) {
             super(context, activity, progressDialog);
         }
 
@@ -1050,7 +1050,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     }
 
     class LongTermWeatherTask extends GenericRequestTask {
-        public LongTermWeatherTask(Context context, MainActivity activity, ProgressDialog progressDialog) {
+        public LongTermWeatherTask(Context context, MainActivity activity, LoadingDialog progressDialog) {
             super(context, activity, progressDialog);
         }
 
@@ -1072,7 +1072,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
     class FindCitiesByNameTask extends GenericRequestTask {
 
-        public FindCitiesByNameTask(Context context, MainActivity activity, ProgressDialog progressDialog) {
+        public FindCitiesByNameTask(Context context, MainActivity activity, LoadingDialog progressDialog) {
             super(context, activity, progressDialog);
         }
 
@@ -1138,7 +1138,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
     class ProvideCityNameTask extends GenericRequestTask {
 
-        public ProvideCityNameTask(Context context, MainActivity activity, ProgressDialog progressDialog) {
+        public ProvideCityNameTask(Context context, MainActivity activity, LoadingDialog progressDialog) {
             super(context, activity, progressDialog);
         }
 
@@ -1184,7 +1184,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     }
 
     class TodayUVITask extends GenericRequestTask {
-        public TodayUVITask(Context context, MainActivity activity, ProgressDialog progressDialog) {
+        public TodayUVITask(Context context, MainActivity activity, LoadingDialog progressDialog) {
             super(context, activity, progressDialog);
         }
 
