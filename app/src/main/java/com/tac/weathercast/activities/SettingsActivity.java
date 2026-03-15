@@ -9,25 +9,24 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.view.View;
+
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-import androidx.appcompat.widget.Toolbar;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.LinearLayout;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 import com.tac.weathercast.AlarmReceiver;
 import com.tac.weathercast.R;
 import com.tac.weathercast.utils.UI;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class SettingsActivity extends BaseActivity
         implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -74,7 +73,7 @@ public class SettingsActivity extends BaseActivity
     }
 
     @Override
-    public void onResume(){
+    public void onResume() {
         super.onResume();
         PreferenceManager.getDefaultSharedPreferences(this).registerOnSharedPreferenceChangeListener(this);
 
@@ -92,7 +91,7 @@ public class SettingsActivity extends BaseActivity
     }
 
     @Override
-    public void onPause(){
+    public void onPause() {
         super.onPause();
         PreferenceManager.getDefaultSharedPreferences(this)
                 .unregisterOnSharedPreferenceChangeListener(this);
@@ -156,6 +155,7 @@ public class SettingsActivity extends BaseActivity
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == MainActivity.MY_PERMISSIONS_ACCESS_FINE_LOCATION) {
             boolean permissionGranted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
             CheckBoxPreference checkBox = (CheckBoxPreference) ((SettingsFragment) getSupportFragmentManager().findFragmentById(R.id.settings_container)).findPreference("updateLocationAutomatically");
@@ -201,7 +201,7 @@ public class SettingsActivity extends BaseActivity
         customDateFormatPref.setDefaultValue(dateFormatsValues[0]);
 
         SimpleDateFormat sdformat = new SimpleDateFormat();
-        for (int i=0; i<dateFormatsValues.length; i++) {
+        for (int i = 0; i < dateFormatsValues.length; i++) {
             String value = dateFormatsValues[i];
             if ("custom".equals(value)) {
                 String renderedCustom;
@@ -226,9 +226,9 @@ public class SettingsActivity extends BaseActivity
         setListPreferenceSummary("dateFormat");
     }
 
-    private void checkKey(String key){
+    private void checkKey(String key) {
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(this);
-        if (sp.getString(key, "").equals("")){
+        if (sp.getString(key, "").equals("")) {
             sp.edit().remove(key).apply();
         }
     }
