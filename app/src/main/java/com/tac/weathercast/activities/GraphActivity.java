@@ -132,9 +132,15 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
+        int min = (int) (Math.round(minTemp)) - 1;
+        int max = (int) (Math.round(maxTemp)) + 1;
+        if ((max - min) % 2 != 0) {
+            max += 1;
+        }
+
         lineChartView.setGrid(paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) (Math.round(minTemp)) - 1, (int) (Math.round(maxTemp)) + 1, 2);
+        lineChartView.setAxisBorderValues(min, max, 2);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
@@ -174,9 +180,12 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
+        int min = 0;
+        int max = (int) (Math.round(maxRain)) + 1;
+        
         lineChartView.setGrid(paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues(0, (int) (Math.round(maxRain)) + 1, 2);
+        lineChartView.setAxisBorderValues(min, max, 1);
         lineChartView.setStep(1);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
@@ -216,9 +225,15 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
+        int min = (int) minPressure - 1;
+        int max = (int) maxPressure + 1;
+        if ((max - min) % 2 != 0) {
+            max += 1;
+        }
+        
         lineChartView.setGrid(paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) minPressure - 1, (int) maxPressure + 1, 2);
+        lineChartView.setAxisBorderValues(min, max, 2);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
@@ -263,9 +278,15 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
+        int min = (int) minWindSpeed - 1;
+        int max = (int) maxWindSpeed + 1;
+        if ((max - min) % 2 != 0) {
+            max += 1;
+        }
+
         lineChartView.setGrid(paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) minWindSpeed - 1, (int) maxWindSpeed + 1, 2);
+        lineChartView.setAxisBorderValues(min, max, 2);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
