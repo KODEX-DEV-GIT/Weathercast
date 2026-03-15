@@ -45,6 +45,8 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.viewpager.widget.ViewPager;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.tabs.TabLayout;
@@ -60,6 +62,7 @@ import com.tac.Weathercast.models.Weather;
 import com.tac.Weathercast.tasks.GenericRequestTask;
 import com.tac.Weathercast.tasks.ParseResult;
 import com.tac.Weathercast.tasks.TaskOutput;
+import com.tac.Weathercast.utils.AdManager;
 import com.tac.Weathercast.utils.Formatting;
 import com.tac.Weathercast.utils.UI;
 import com.tac.Weathercast.utils.UnitConvertor;
@@ -245,8 +248,15 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
         if (bundle != null && bundle.getBoolean("shouldRefresh")) {
             refreshWeather();
-
         }
+
+        AdView mAdView = findViewById(R.id.adView);
+        if (mAdView != null) {
+            AdRequest adRequest = new AdRequest.Builder().build();
+            mAdView.loadAd(adRequest);
+        }
+        AdManager.getInstance().loadInterstitialAd(this);
+
         searchView.setOnQueryTextListener(new MaterialSearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -832,6 +842,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
     public void refreshWeather() {
         if (isNetworkAvailable()) {
+            AdManager.getInstance().showInterstitialAd(this);
             getTodayWeather();
             getLongTermWeather();
             getTodayUVIndex();
@@ -892,6 +903,7 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     }
 
     void getCityByLocation() {
+        AdManager.getInstance().showInterstitialAd(this);
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
@@ -1199,10 +1211,10 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
         }
     }
 
-    public static long saveLastUpdateTime(SharedPreferences sp) {
+    public static void saveLastUpdateTime(SharedPreferences sp) {
         Calendar now = Calendar.getInstance();
         sp.edit().putLong("lastUpdate", now.getTimeInMillis()).commit();
-        return now.getTimeInMillis();
+        now.getTimeInMillis();
     }
 
     private void updateLastUpdateTime() {

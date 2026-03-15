@@ -5,9 +5,13 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.preference.PreferenceManager;
-import com.google.android.material.snackbar.Snackbar;
 import android.text.TextUtils;
 import android.util.Log;
+
+import com.google.android.material.snackbar.Snackbar;
+import com.tac.Weathercast.Constants;
+import com.tac.Weathercast.R;
+import com.tac.Weathercast.activities.MainActivity;
 
 import java.io.BufferedReader;
 import java.io.Closeable;
@@ -19,10 +23,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.util.Locale;
-
-import com.tac.Weathercast.Constants;
-import com.tac.Weathercast.R;
-import com.tac.Weathercast.activities.MainActivity;
 
 public abstract class GenericRequestTask extends AsyncTask<String, String, TaskOutput> {
 
@@ -150,7 +150,7 @@ public abstract class GenericRequestTask extends AsyncTask<String, String, TaskO
                 break;
             }
             case BAD_RESPONSE: {
-               break;
+                break;
             }
             case IO_EXCEPTION: {
                 Snackbar.make(activity.findViewById(android.R.id.content), context.getString(R.string.msg_connection_not_available), Snackbar.LENGTH_LONG).show();

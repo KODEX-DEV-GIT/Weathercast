@@ -23,7 +23,6 @@
             android:id="@+id/accountpic"
             android:layout_width="52dp"
             android:layout_height="52dp"
-            android:layout_marginTop="10dp"
             android:clickable="true"
             android:src="@drawable/sunset" />
 
@@ -42,23 +41,12 @@
                 android:layout_marginEnd="@dimen/dp_16"
                 android:clickable="true"
                 android:gravity="top|center_vertical"
-                android:paddingLeft="4dp"
+                android:paddingStart="4dp"
                 android:text="@string/app_sign_name"
                 android:textColor="@color/black"
                 android:textSize="17sp" />
 
-            <TextView
-                android:id="@+id/userid"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_16"
-                android:layout_marginTop="4dp"
-                android:layout_marginEnd="@dimen/dp_16"
-                android:clickable="true"
-                android:paddingLeft="4dp"
-                android:text="thecompanyabsolute@gmail.com"
-                android:textColor="@color/grey_800"
-                android:textSize="13sp" />
+
         </LinearLayout>
 
     </LinearLayout>
