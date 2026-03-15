@@ -120,4 +120,5 @@
     <string name="rain">Regen</string>
     <string name="temperature">Temperatuur</string>
     <string name="action_graphs">Grafieken</string>
+    <string name="menu">menu</string>
 </resources>

@@ -120,4 +120,5 @@
     <string name="rain">Yağmur</string>
     <string name="temperature">Sıcaklık</string>
     <string name="action_graphs">Grafikler</string>
+    <string name="menu">menu</string>
 </resources>

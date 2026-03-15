@@ -115,5 +115,6 @@
     <string name="location_settings_message">場所が有効ではありません。設定メニューに移動しますか?</string>
     <string name="location_settings_button">設定</string>
     <string name="action_weather_map">天気地図</string>
+    <string name="menu">menu</string>
 
 </resources>

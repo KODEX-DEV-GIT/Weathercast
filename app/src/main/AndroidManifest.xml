@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.tac.Weathercast">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:name="com.tac.Weathercast.CustomFontApp"
-        android:allowBackup="true"
-        android:fullBackupContent="true"
+        android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Weathercast"
+        android:largeHeap="true"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning">
-        <activity android:name="com.tac.Weathercast.activities.LoadingActivity"
-            android:screenOrientation="portrait"></activity>
+        <activity android:name="com.tac.Weathercast.activities.LoadingActivity" />
         <activity
             android:name="com.tac.Weathercast.activities.SplashActivity"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            android:screenOrientation="portrait">
+            android:exported="true"
+
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -32,18 +33,20 @@
         </activity>
         <activity
             android:name="com.tac.Weathercast.activities.FirstActivity"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            android:screenOrientation="portrait"></activity>
+
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
             android:name="com.tac.Weathercast.activities.MainActivity"
             android:label="@string/app_name"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:screenOrientation="portrait"></activity>
+
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name="com.tac.Weathercast.activities.SettingsActivity"
             android:theme="@style/AppTheme" />
 
-        <receiver android:name="com.tac.Weathercast.widgets.ExtensiveWidgetProvider">
+        <receiver
+            android:name="com.tac.Weathercast.widgets.ExtensiveWidgetProvider"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -52,7 +55,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/extensive_widget" />
         </receiver>
-        <receiver android:name="com.tac.Weathercast.widgets.TimeWidgetProvider">
+        <receiver
+            android:name="com.tac.Weathercast.widgets.TimeWidgetProvider"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -61,7 +66,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/time_widget" />
         </receiver>
-        <receiver android:name="com.tac.Weathercast.widgets.SimpleWidgetProvider">
+        <receiver
+            android:name="com.tac.Weathercast.widgets.SimpleWidgetProvider"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -73,6 +80,7 @@
 
         <service
             android:name="com.tac.Weathercast.widgets.DashClockWeatherExtension"
+            android:exported="true"
             android:icon="@drawable/ic_cloud_white_24dp"
             android:label="@string/app_name"
             android:permission="com.google.android.apps.dashclock.permission.READ_EXTENSION_DATA">
@@ -91,7 +99,9 @@
                 android:value=".ExampleSettingsActivity" />
         </service>
 
-        <receiver android:name="com.tac.Weathercast.AlarmReceiver">
+        <receiver
+            android:name="com.tac.Weathercast.AlarmReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
@@ -107,7 +117,7 @@
         <provider
             android:name="com.tac.Weathercast.utils.StubContentProvider"
             android:authorities="com.tac.Weathercast.authority"
-            android:exported="true"/>
+            android:exported="false" />
 
     </application>
 

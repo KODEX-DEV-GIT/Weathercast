@@ -120,4 +120,5 @@
     <string name="rain">Pluja</string>
     <string name="temperature">Temperatura</string>
     <string name="action_graphs">Gràfiques</string>
+    <string name="menu">menu</string>
 </resources>

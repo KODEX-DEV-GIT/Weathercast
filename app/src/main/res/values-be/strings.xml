@@ -124,4 +124,5 @@
     <string name="rain">Дождж</string>
     <string name="temperature">Тэмпература</string>
     <string name="action_graphs">Графікі</string>
+    <string name="menu">menu</string>
 </resources>

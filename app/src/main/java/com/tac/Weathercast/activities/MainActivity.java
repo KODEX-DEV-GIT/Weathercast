@@ -1,4 +1,4 @@
-package com.absolute.Weathercast.activities;
+package com.tac.Weathercast.activities;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -23,16 +23,6 @@ import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
 import android.speech.RecognizerIntent;
-import androidx.annotation.NonNull;
-import com.google.android.material.bottomsheet.BottomSheetBehavior;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
-import com.google.android.material.tabs.TabLayout;
-import androidx.core.app.ActivityCompat;
-import androidx.fragment.app.FragmentTransaction;
-import androidx.core.content.ContextCompat;
-import androidx.viewpager.widget.ViewPager;
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.Toolbar;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
@@ -47,7 +37,34 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.viewpager.widget.ViewPager;
+
+import com.google.android.material.appbar.CollapsingToolbarLayout;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.tabs.TabLayout;
 import com.miguelcatalan.materialsearchview.MaterialSearchView;
+import com.tac.Weathercast.AlarmReceiver;
+import com.tac.Weathercast.R;
+import com.tac.Weathercast.adapters.ViewPagerAdapter;
+import com.tac.Weathercast.adapters.WeatherRecyclerAdapter;
+import com.tac.Weathercast.fragments.AboutDialogFragment;
+import com.tac.Weathercast.fragments.AmbiguousLocationDialogFragment;
+import com.tac.Weathercast.fragments.RecyclerViewFragment;
+import com.tac.Weathercast.models.Weather;
+import com.tac.Weathercast.tasks.GenericRequestTask;
+import com.tac.Weathercast.tasks.ParseResult;
+import com.tac.Weathercast.tasks.TaskOutput;
+import com.tac.Weathercast.utils.Formatting;
+import com.tac.Weathercast.utils.UI;
+import com.tac.Weathercast.utils.UnitConvertor;
+import com.tac.Weathercast.widgets.AbstractWidgetProvider;
+import com.tac.Weathercast.widgets.DashClockWeatherExtension;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -64,26 +81,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.absolute.Weathercast.AlarmReceiver;
-import com.absolute.Weathercast.R;
-import com.absolute.Weathercast.adapters.ViewPagerAdapter;
-import com.absolute.Weathercast.adapters.WeatherRecyclerAdapter;
-import com.absolute.Weathercast.fragments.AboutDialogFragment;
-import com.absolute.Weathercast.fragments.AmbiguousLocationDialogFragment;
-import com.absolute.Weathercast.fragments.RecyclerViewFragment;
-import com.absolute.Weathercast.models.Weather;
-import com.absolute.Weathercast.tasks.GenericRequestTask;
-import com.absolute.Weathercast.tasks.ParseResult;
-import com.absolute.Weathercast.tasks.TaskOutput;
-import com.absolute.Weathercast.utils.Formatting;
-import com.absolute.Weathercast.utils.UI;
-import com.absolute.Weathercast.utils.UnitConvertor;
-import com.absolute.Weathercast.widgets.AbstractWidgetProvider;
-import com.absolute.Weathercast.widgets.DashClockWeatherExtension;
-
 import biz.laenger.android.vpbs.ViewPagerBottomSheetBehavior;
 
-public class MainActivity extends BaseActivity implements LocationListener,CheckRefreshClickListener {
+//import biz.laenger.android.vpbs.ViewPagerBottomSheetBehavior;
+
+public class MainActivity extends BaseActivity implements LocationListener, CheckRefreshClickListener {
     protected static final int MY_PERMISSIONS_ACCESS_FINE_LOCATION = 1;
 
     // Time in milliseconds; only reload weather if last update is longer ago than this value
@@ -125,15 +127,15 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
     private List<Weather> longTermTomorrowWeather = new ArrayList<>();
     private CollapsingToolbarLayout header;
 
-    public String recentCityId="";
-    private String condition="Slightly humid with a gentle breeze in Lucknow.";
-    private String wetaherArray[]={"Thunderstorm accompanied by gusty winds and lightning is expected in several parts.","Thunderstorm accompanied by gusty winds, rain and lightning is expected in several parts.","Heavy thunderstorm sounds, relaxing pouring rain & lightning.",
-    "Thunderstorm accompanied by gusty winds and lightning is expected in several parts.","Snow falling soundlessly in the middle of the night will always fill my heart with sweet clarity.","And when it rains on your parade, look up rather than down. Without the rain, there would be no rainbow.",
-    "Some people feel the rain. Others just get wet.","I saw old autumn in the misty morn Stand shadowless like silence, listening To silence.","DUST STORM TO DETERIORATE AIR QUALITY IN SEVERAL REGION.",
-    "Haze, pollution causing low visibility over several parts.","Another foogy day and patchy morning with minimum temperature likely to go down.",
-    "Sudden, sharp increase in wind speed lasting minutes with the possibility of rain.","Severe weather brings a tornado, flooding and hail to the region.",
-    "You can plan whether to observe galaxies or planets or stay home and process image data.","No clouds; just a bright sunny day.","Volcano violently erupts spewing ash and smoke into the sky.",
-    "Fraction of the sky obscured by clouds, possibilty of rain. "};
+    public String recentCityId = "";
+    private String condition = "Slightly humid with a gentle breeze in Lucknow.";
+    private String wetaherArray[] = {"Thunderstorm accompanied by gusty winds and lightning is expected in several parts.", "Thunderstorm accompanied by gusty winds, rain and lightning is expected in several parts.", "Heavy thunderstorm sounds, relaxing pouring rain & lightning.",
+            "Thunderstorm accompanied by gusty winds and lightning is expected in several parts.", "Snow falling soundlessly in the middle of the night will always fill my heart with sweet clarity.", "And when it rains on your parade, look up rather than down. Without the rain, there would be no rainbow.",
+            "Some people feel the rain. Others just get wet.", "I saw old autumn in the misty morn Stand shadowless like silence, listening To silence.", "DUST STORM TO DETERIORATE AIR QUALITY IN SEVERAL REGION.",
+            "Haze, pollution causing low visibility over several parts.", "Another foogy day and patchy morning with minimum temperature likely to go down.",
+            "Sudden, sharp increase in wind speed lasting minutes with the possibility of rain.", "Severe weather brings a tornado, flooding and hail to the region.",
+            "You can plan whether to observe galaxies or planets or stay home and process image data.", "No clouds; just a bright sunny day.", "Volcano violently erupts spewing ash and smoke into the sky.",
+            "Fraction of the sky obscured by clouds, possibilty of rain. "};
     private Formatting formatting;
     boolean doubleBackToExitPressedOnce = false;
 
@@ -148,7 +150,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         widgetTransparent = prefs.getBoolean("transparentWidget", false);
         setTheme(theme = UI.getTheme(prefs.getString("theme", "fresh")));
         boolean darkTheme = super.darkTheme;
-        boolean blackTheme = super.blackTheme;
+        @SuppressLint("MissingSuperCall") boolean blackTheme = super.blackTheme;
         formatting = new Formatting(this);
         // Initiate activity
         super.onCreate(savedInstanceState);
@@ -168,7 +170,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         }
         todayTemperature = (TextView) findViewById(R.id.todayTemperature);
         todayDescription = (TextView) findViewById(R.id.todayDescription);
-        todaydes=findViewById(R.id.todayDes);
+        todaydes = findViewById(R.id.todayDes);
         todayWind = (TextView) findViewById(R.id.todayWind);
         todayPressure = (TextView) findViewById(R.id.todayPressure);
         todayHumidity = (TextView) findViewById(R.id.todayHumidity);
@@ -176,11 +178,11 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         todaySunset = (TextView) findViewById(R.id.todaySunset);
         todayUvIndex = (TextView) findViewById(R.id.todayUvIndex);
         lastUpdate = (TextView) findViewById(R.id.lastUpdate);
-        mainLay=findViewById(R.id.main);
-        citytool=findViewById(R.id.citytool);
-        peekLayout=findViewById(R.id.peeklayout);
+        mainLay = findViewById(R.id.main);
+        citytool = findViewById(R.id.citytool);
+        peekLayout = findViewById(R.id.peeklayout);
         todayIcon = findViewById(R.id.todayIcon);
-        currdate=findViewById(R.id.todayDate);
+        currdate = findViewById(R.id.todayDate);
         ViewPagerBottomSheetBehavior behavior = ViewPagerBottomSheetBehavior.from(peekLayout);
         Display display = getWindowManager().getDefaultDisplay();
         Point size = new Point();
@@ -191,17 +193,17 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 
         if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
             // In landscape
-            behavior.setPeekHeight((height/6));
+            behavior.setPeekHeight((height / 6));
         } else {
             // In portrait
-            behavior.setPeekHeight((height/2)-220);
+            behavior.setPeekHeight((height / 2) - 220);
         }
-        int defheight=behavior.getPeekHeight();
+        int defheight = behavior.getPeekHeight();
 
         behavior.setBottomSheetCallback(new ViewPagerBottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View bottomSheet, int newState) {
-                if(newState==BottomSheetBehavior.STATE_EXPANDED){
+                if (newState == BottomSheetBehavior.STATE_EXPANDED) {
                     behavior.setPeekHeight(defheight);
                 }
             }
@@ -212,7 +214,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             }
         });
 
-        searchView=findViewById(R.id.search_view);
+        searchView = findViewById(R.id.search_view);
 
         String timeStamp = new SimpleDateFormat("EEEE  dd  MMMM  yyyy").format(Calendar.getInstance().getTime());
         currdate.setText(timeStamp);// Get Date String according to date format
@@ -277,11 +279,12 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 
     }
 
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         moveTaskToBack(true);
 
-        new Handler().postDelayed(() -> doubleBackToExitPressedOnce=false, 2000);
+        new Handler().postDelayed(() -> doubleBackToExitPressedOnce = false, 2000);
         if (searchView.isSearchOpen()) {
             searchView.closeSearch();
         } else {
@@ -306,7 +309,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         super.onActivityResult(requestCode, resultCode, data);
     }
 
-        public WeatherRecyclerAdapter getAdapter(int id) {
+    public WeatherRecyclerAdapter getAdapter(int id) {
         WeatherRecyclerAdapter weatherRecyclerAdapter;
         if (id == 0) {
             weatherRecyclerAdapter = new WeatherRecyclerAdapter(this, longTermTodayWeather);
@@ -399,6 +402,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         new LongTermWeatherTask(this, this, progressDialog).execute();
     }
 
+    @SuppressLint("RestrictedApi")
     private void searchCities() {
         AlertDialog.Builder alert = new AlertDialog.Builder(this);
         alert.setTitle(this.getString(R.string.search_title));
@@ -440,6 +444,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 //            getLongTermWeather();
 //            getTodayUVIndex();
 //        }
+
     }
 
     private void aboutDialog() {
@@ -570,7 +575,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         String city = todayWeather.getCity();
         String country = todayWeather.getCountry();
         DateFormat timeFormat = android.text.format.DateFormat.getTimeFormat(getApplicationContext());
-        citytool.setText(city +" ,"+country);
+        citytool.setText(city + " ," + country);
 
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(MainActivity.this);
 
@@ -604,18 +609,18 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         if (sp.getString("speedUnit", "m/s").equals("bft")) {
             todayWind.setText(
                     UnitConvertor.getBeaufortName((int) wind) +
-                    (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
+                            (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
         } else {
             todayWind.setText(new DecimalFormat("0.0").format(wind) + " " +
                     localize(sp, "speedUnit", "m/s") +
                     (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
         }
-        todayPressure.setText( new DecimalFormat("0.0").format(pressure) + " " +
+        todayPressure.setText(new DecimalFormat("0.0").format(pressure) + " " +
                 localize(sp, "pressureUnit", "hPa"));
         todayHumidity.setText(todayWeather.getHumidity() + " %");
         todaySunrise.setText(timeFormat.format(todayWeather.getSunrise()));
         todaySunset.setText(timeFormat.format(todayWeather.getSunset()));
-        citytool=findViewById(R.id.citytool);
+        citytool = findViewById(R.id.citytool);
         citytool.setText(city);
         checkWeather();
         todayIcon.setOnClickListener(new View.OnClickListener() {
@@ -625,6 +630,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
                 startActivity(intent);
             }
         });
+
     }
 
 
@@ -641,6 +647,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         // UV Index
         double uvIndex = todayWeather.getUvIndex();
         todayUvIndex.setText(UnitConvertor.convertUvIndexToRiskLevel(uvIndex));
+
     }
 
     public ParseResult parseLongTermJson(String result) {
@@ -768,12 +775,14 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             currentPage = 1;
         }
         viewPager.setCurrentItem(currentPage, false);
+
     }
 
     private boolean isNetworkAvailable() {
         ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+
     }
 
     private boolean shouldUpdate() {
@@ -781,6 +790,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         boolean cityChanged = PreferenceManager.getDefaultSharedPreferences(this).getBoolean("cityChanged", false);
         // Update if never checked or last update is longer ago than specified threshold
         return cityChanged || lastUpdate < 0 || (Calendar.getInstance().getTimeInMillis() - lastUpdate) > NO_UPDATE_REQUIRED_THRESHOLD;
+
     }
 
 
@@ -808,7 +818,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 //            getCityByLocation();
 //            return true;
 //        }
-        if(id==R.id.bottommenu) {
+        if (id == R.id.bottommenu) {
 
             ShowRoundDialogFragment showRoundDialogFragment =
                     ShowRoundDialogFragment.newInstance();
@@ -816,6 +826,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             showRoundDialogFragment.show(getSupportFragmentManager(),
                     "add_menu_fragment");
         }
+
         return super.onOptionsItemSelected(item);
     }
 
@@ -826,6 +837,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             getTodayUVIndex();
             checkWeather();
         }
+
     }
 
     public static void initMappings() {
@@ -859,6 +871,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             }
         }
         return result;
+
     }
 
     public static String getWindDirectionString(SharedPreferences sp, Context context, Weather weather) {
@@ -894,7 +907,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 
         } else if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ||
                 locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            progressDialog = new ProgressDialog(this,R.style.CustomDialogTheme);
+            progressDialog = new ProgressDialog(this, R.style.CustomDialogTheme);
             progressDialog.setMessage(getString(R.string.getting_location));
             progressDialog.setCancelable(false);
             progressDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.dialog_cancel), new DialogInterface.OnClickListener() {
@@ -917,10 +930,11 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         } else {
             showLocationSettingsDialog();
         }
+
     }
 
     private void showLocationSettingsDialog() {
-        AlertDialog.Builder alertDialog = new AlertDialog.Builder(this,R.style.CustomDialogTheme);
+        AlertDialog.Builder alertDialog = new AlertDialog.Builder(this, R.style.CustomDialogTheme);
         TextView myMsg = new TextView(this);
         myMsg.setText("Turn on the Location.");
         myMsg.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -935,8 +949,10 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         alertDialog.show();
     }
 
+
     @Override
     public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         switch (requestCode) {
             case MY_PERMISSIONS_ACCESS_FINE_LOCATION: {
                 // If request is cancelled, the result arrays are empty.
@@ -946,6 +962,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
                 return;
             }
         }
+
     }
 
     @Override
@@ -976,7 +993,6 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
     public void onProviderDisabled(String provider) {
 
     }
-
 
 
     @Override
@@ -1019,6 +1035,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             updateLastUpdateTime();
             updateUVIndexUI();
         }
+
     }
 
     class LongTermWeatherTask extends GenericRequestTask {
@@ -1092,6 +1109,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
             refreshWeather();
 
         }
+
     }
 
     private void launchLocationPickerDialog(JSONArray cityList) {
@@ -1191,6 +1209,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         updateLastUpdateTime(
                 PreferenceManager.getDefaultSharedPreferences(this).getLong("lastUpdate", -1)
         );
+
     }
 
     private void updateLastUpdateTime(long timeInMillis) {
@@ -1200,6 +1219,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         } else {
             lastUpdate.setText(getString(R.string.last_update, formatTimeWithDayIfNotToday(this, timeInMillis)));
         }
+
     }
 
     public static String formatTimeWithDayIfNotToday(Context context, long timeInMillis) {
@@ -1215,8 +1235,8 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         } else {
             return android.text.format.DateFormat.getDateFormat(context).format(lastCheckedDate) + " " + timeFormat;
         }
-    }
 
+    }
 
 
     @Override
@@ -1236,7 +1256,7 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
         sendIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        sendIntent.putExtra(Intent.EXTRA_TEXT, citytool.getText()+"  "+todayTemperature.getText()+" \n"+todayDescription.getText()+"\n\n For more weather updates, check this cool Weather app at: https://play.google.com/store/apps/details?id=" + appPackageName);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, citytool.getText() + "  " + todayTemperature.getText() + " \n" + todayDescription.getText() + "\n\n For more weather updates, check this cool Weather app at: https://play.google.com/store/apps/details?id=" + appPackageName);
         sendIntent.setType("text/plain");
         this.startActivity(sendIntent);
     }
@@ -1254,115 +1274,106 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
 
     private String getTimeFromAndroid() {
         Date dt = new Date();
-        String time="";
+        String time = "";
         Calendar c = Calendar.getInstance();
         c.setTime(dt);
         int hours = c.get(Calendar.HOUR_OF_DAY);
-        if(hours>=1 && hours<5){
-            time="dark";
-        }else if(hours>=5 && hours<12){
-            time="day";
-        }
-        else if(hours>=12 && hours<19){
-            time="day";
-        }else if(hours>=19 && hours<24){
-            time="night";
+        if (hours >= 1 && hours < 5) {
+            time = "dark";
+        } else if (hours >= 5 && hours < 12) {
+            time = "day";
+        } else if (hours >= 12 && hours < 19) {
+            time = "day";
+        } else if (hours >= 19 && hours < 24) {
+            time = "night";
         }
         return time;
     }
+
     private String getIntervalAndroid() {
         Date dt = new Date();
-        String time="";
+        String time = "";
         Calendar c = Calendar.getInstance();
         c.setTime(dt);
         int hours = c.get(Calendar.HOUR_OF_DAY);
-        if(hours>=1 && hours<5){
-            time="night";
-        }
-        else if(hours>=5 && hours<=6) {
-            time="dawn";
-        }else if(hours>6 && hours<12){
-            time="morning";
-        }
-        else if(hours>=12 && hours<16){
-            time="afternoon";
-        }else if(hours>=16 && hours<18){
-            time="evening";
-        }
-        else if(hours>=18 && hours<19){
-            time="dusk";
-        }
-        else if(hours>=19 && hours<=24){
-            time="night";
+        if (hours >= 1 && hours < 5) {
+            time = "night";
+        } else if (hours >= 5 && hours <= 6) {
+            time = "dawn";
+        } else if (hours > 6 && hours < 12) {
+            time = "morning";
+        } else if (hours >= 12 && hours < 16) {
+            time = "afternoon";
+        } else if (hours >= 16 && hours < 18) {
+            time = "evening";
+        } else if (hours >= 18 && hours < 19) {
+            time = "dusk";
+        } else if (hours >= 19 && hours <= 24) {
+            time = "night";
         }
         return time;
     }
-    private void checkWeather(){
-        String cond=todayWeather.getDescription().toLowerCase();
-        String time=getTimeFromAndroid();
-        if(cond.contains("thunderstorm")){
+
+    private void checkWeather() {
+        String cond = todayWeather.getDescription().toLowerCase();
+        String time = getTimeFromAndroid();
+        if (cond.contains("thunderstorm")) {
             todaydes.setText("Thunderstorm accompanied by gusty winds and lightning is expected in several parts.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.stormday));
 
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.stormnight));
             }
-        }
-        else if(cond.contains("drizzle")){
+        } else if (cond.contains("drizzle")) {
             todaydes.setText("Isolated Rain Cools down Few regions, While Others Remain Hotter");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.lightraindrops));
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.lightrain));
 
             }
-        }
-        else if(cond.contains("rain")){
+        } else if (cond.contains("rain")) {
             todaydes.setText("Isolated Rain Cools down Few regions, While Others Remain Hotter");
-                if(time.equals("day")){
-                    todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.stormday));
-                    ;
-                }else if(time.equals("night")){
-                    todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.rainnight));
-                    ;
-                }
-        }
-        else if(cond.contains("snow")){
+            if (time.equals("day")) {
+                todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.stormday));
+                ;
+            } else if (time.equals("night")) {
+                todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.rainnight));
+                ;
+            }
+        } else if (cond.contains("snow")) {
 
             todaydes.setText("Time Lapse Ride Through Snow-Covered Streets of the city.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.showersleet));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.snownight));
                 ;
             }
-        }
-        else if(cond.contains("mist")){
+        } else if (cond.contains("mist")) {
             todaydes.setText("Time Lapse Ride Through mist covered areas of the city.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.fog));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.mist));
                 ;
             }
-        }
-        else if(cond.contains("smoke")){
+        } else if (cond.contains("smoke")) {
             todaydes.setText("DUST STORM TO DETERIORATE AIR QUALITY IN SEVERAL REGION.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.duskclouds));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.wind));
                 ;
             }
-        }
-        else if(cond.contains("haze")||  cond.contains("clear")){
+        } else if (cond.contains("haze") || cond.contains("clear")) {
             todaydes.setText("Clear and blithe day with no clouds in the sky.");
-            String interval=getIntervalAndroid();
-            switch(interval){
+            String interval = getIntervalAndroid();
+            switch (interval) {
                 case "night":
                     todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.mist));
                     ;
@@ -1386,59 +1397,52 @@ public class MainActivity extends BaseActivity implements LocationListener,Check
                     todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.sunrise));
                     ;
                     break;
-                    default:
-                        break;
+                default:
+                    break;
             }
-        }
-        else if(cond.equals("dust") || cond.contains("sand")){
+        } else if (cond.equals("dust") || cond.contains("sand")) {
             todaydes.setText("Dust storm to deteriorate air quality in several region.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.dustday));
 
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.sand));
                 ;
             }
-        }
-        else if(cond.contains("fog")){
+        } else if (cond.contains("fog")) {
             todaydes.setText("Another foogy day with minimum temperature likely to go down.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.fog));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.fognight));
                 ;
             }
-        }
-        else if(cond.contains("ash")){
+        } else if (cond.contains("ash")) {
             todaydes.setText("Volcano violently erupts spewing ash and smoke into the sky.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.duskclouds));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.fognight));
                 ;
             }
-        }
-        else if(cond.contains("squall")){
+        } else if (cond.contains("squall")) {
             todaydes.setText("Sudden, sharp increase in wind speed lasting minutes with the possibility of rain.");
-            if(time.equals("day")){
+            if (time.equals("day")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.squall));
                 ;
-            }else if(time.equals("night")){
+            } else if (time.equals("night")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.squall));
                 ;
             }
-        }
-        else if(cond.contains("clouds")) {
+        } else if (cond.contains("clouds")) {
             todaydes.setText("Fraction of the sky obscured by clouds, possibilty of rain.");
-            if(cond.equals("few clouds")|| cond.equals("scattered clouds")){
+            if (cond.equals("few clouds") || cond.equals("scattered clouds")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.scatteredclouds));
-            }
-            else if(cond.equals("broken clouds")){
+            } else if (cond.equals("broken clouds")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.brokenclouds));
-            }
-            else if(cond.equals("overcast clouds")){
+            } else if (cond.equals("overcast clouds")) {
                 todayIcon.setImageDrawable(getResources().getDrawable(R.drawable.evening));
             }
         }

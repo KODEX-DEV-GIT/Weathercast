@@ -125,4 +125,5 @@ Kelembaban: %7$s %%
     <string name="rain">Hujan</string>
     <string name="temperature">Temperatur</string>
     <string name="action_graphs">Grafik</string>
+    <string name="menu">menu</string>
 </resources>

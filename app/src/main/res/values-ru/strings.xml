@@ -120,4 +120,5 @@
     <string name="rain">Осадки</string>
     <string name="temperature">Температура</string>
     <string name="action_graphs">Графики</string>
+    <string name="menu">menu</string>
 </resources>

@@ -124,4 +124,5 @@
     <string name="rain">Pioggia</string>
     <string name="temperature">Temperatura</string>
     <string name="action_graphs">Grafici</string>
+    <string name="menu">menu</string>
 </resources>

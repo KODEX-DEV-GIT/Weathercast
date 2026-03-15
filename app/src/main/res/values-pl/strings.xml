@@ -120,4 +120,5 @@
     <string name="rain">Deszcz</string>
     <string name="temperature">Temperatura</string>
     <string name="action_graphs">Wykresy</string>
+    <string name="menu">menu</string>
 </resources>

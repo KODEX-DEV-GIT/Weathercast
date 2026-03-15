@@ -8,12 +8,12 @@ import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 import android.widget.RemoteViews;
 
-import java.text.DateFormat;
-
 import com.tac.Weathercast.AlarmReceiver;
-import com.tac.Weathercast.activities.MainActivity;
 import com.tac.Weathercast.R;
+import com.tac.Weathercast.activities.MainActivity;
 import com.tac.Weathercast.models.Weather;
+
+import java.text.DateFormat;
 
 public class ExtensiveWidgetProvider extends AbstractWidgetProvider {
 
@@ -27,19 +27,18 @@ public class ExtensiveWidgetProvider extends AbstractWidgetProvider {
 
             Intent intent = new Intent(context, AlarmReceiver.class);
             PendingIntent pendingIntent = PendingIntent.getBroadcast(context,
-                    0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+                    0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             remoteViews.setOnClickPendingIntent(R.id.widgetButtonRefresh, pendingIntent);
 
             Intent intent2 = new Intent(context, MainActivity.class);
-            PendingIntent pendingIntent2 = PendingIntent.getActivity(context, 0, intent2, 0);
+            PendingIntent pendingIntent2 = PendingIntent.getActivity(context, 0, intent2, PendingIntent.FLAG_IMMUTABLE);
             remoteViews.setOnClickPendingIntent(R.id.widgetRoot, pendingIntent2);
 
             SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(context);
             Weather widgetWeather = new Weather();
-            if(!sp.getString("lastToday", "").equals("")) {
+            if (!sp.getString("lastToday", "").equals("")) {
                 widgetWeather = parseWidgetJson(sp.getString("lastToday", ""), context);
-            }
-            else {
+            } else {
                 try {
                     pendingIntent2.send();
                 } catch (PendingIntent.CanceledException e) {

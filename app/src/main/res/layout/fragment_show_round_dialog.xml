@@ -1,8 +1,9 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/dp_8"
     android:layout_marginTop="@dimen/dp_8"
+    android:layout_marginBottom="@dimen/dp_8"
     android:orientation="vertical">
 
 
@@ -10,165 +11,167 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?selectableItemBackground"
-        android:padding="14dp"
-        android:paddingStart="18dp"
         android:clickable="true"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp">
 
 
-            <ImageView
-                android:layout_height="52dp"
-                android:layout_width="52dp"
-                android:id="@+id/accountpic"
-                android:clickable="true"
-                android:layout_marginTop="10dp"
-                android:src="@drawable/sunset"
-                android:layout_alignParentTop="true"
-                android:layout_centerHorizontal="true"/>
+        <ImageView
+            android:id="@+id/accountpic"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:src="@drawable/sunset" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="12dp"
             android:clickable="true"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="12dp">
+
             <TextView
                 android:id="@+id/username"
-                android:paddingLeft="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/dp_16"
                 android:layout_marginStart="@dimen/dp_16"
+                android:layout_marginEnd="@dimen/dp_16"
                 android:clickable="true"
                 android:gravity="top|center_vertical"
+                android:paddingLeft="4dp"
                 android:text="@string/app_sign_name"
                 android:textColor="@color/black"
                 android:textSize="17sp" />
 
             <TextView
                 android:id="@+id/userid"
-                android:layout_marginTop="4dp"
-                android:paddingLeft="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/dp_16"
                 android:layout_marginStart="@dimen/dp_16"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="@dimen/dp_16"
                 android:clickable="true"
+                android:paddingLeft="4dp"
                 android:text="thecompanyabsolute@gmail.com"
                 android:textColor="@color/grey_800"
                 android:textSize="13sp" />
         </LinearLayout>
 
     </LinearLayout>
+
     <View
         android:layout_width="fill_parent"
         android:layout_height="0.4dp"
         android:layout_marginBottom="10dp"
-        android:background="#c1c1c1"/>
+        android:background="#c1c1c1" />
 
     <TextView
         android:id="@+id/refresh"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
         android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/ic_refresh_black_24dp"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="Refresh"
         android:textColor="@color/black"
-        android:textSize="14sp" />
-
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/ic_refresh_black_24dp"
+        app:drawableTint="#505050" />
 
 
     <TextView
         android:id="@+id/graph"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
-        android:clickable="true"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
+        android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/graphs"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="Graphs"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/graphs"
+        app:drawableTint="#505050" />
 
 
     <TextView
         android:id="@+id/locationup"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
         android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/locationup"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="Update Location"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/locationup"
+        app:drawableTint="#505050" />
 
 
     <TextView
         android:id="@+id/settings"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
         android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/settings"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="Settings"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/settings"
+        app:drawableTint="#505050" />
 
     <TextView
         android:id="@+id/share"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
         android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/share"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="Share"
         android:textColor="@color/black"
-        android:textSize="14sp" />
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/share"
+        app:drawableTint="#505050" />
 
     <TextView
         android:id="@+id/about"
-        android:paddingLeft="22dp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginEnd="@dimen/dp_16"
         android:layout_marginStart="@dimen/dp_16"
+        android:layout_marginEnd="@dimen/dp_16"
         android:background="@drawable/ripple_text"
         android:clickable="true"
         android:drawablePadding="@dimen/dp_32"
-        android:drawableStart="@drawable/info"
-        android:drawableTint="#505050"
         android:gravity="start|center_vertical"
+        android:paddingStart="22dp"
         android:text="About"
         android:textColor="@color/black"
-        android:textSize="14sp" />
- </LinearLayout>
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/info"
+        app:drawableTint="#505050" />
+</LinearLayout>

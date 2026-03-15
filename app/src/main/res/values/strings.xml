@@ -36,7 +36,7 @@
     <string name="setting_lengthUnits">Length units</string>
     <string name="setting_speedUnits">Speed units</string>
     <string name="setting_tempUnits">Temperature units</string>
-    <string name="setting_showTempAsInteger">Show temperature only as an integer</string>
+    <string name="setting_showTempAsInteger">Show temperature only as an Int</string>
     <string name="setting_pressureUnits">Pressure units</string>
     <string name="setting_theme">Theme</string>
     <string name="setting_transparent_widget">Make widget transparent</string>
@@ -149,4 +149,5 @@
     <string name="button_sure_default">Done</string>
     <string name="button_sure">Exit</string>
     <string name="button_preview">Pin</string>
+    <string name="menu">menu</string>
 </resources>

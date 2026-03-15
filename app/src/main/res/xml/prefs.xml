@@ -11,6 +11,8 @@
         <CheckBoxPreference
             android:defaultValue="true"
             android:key="temperatureInteger"
+            android:minLines="2"
+            android:singleLine="false"
             android:title="@string/setting_showTempAsInteger" />
 
         <ListPreference

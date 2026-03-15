@@ -2,10 +2,11 @@ package com.tac.Weathercast.activities;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.Handler;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.tac.Weathercast.R;
 
@@ -20,6 +21,7 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
         prefs = getSharedPreferences("com.mycompany.myAppName", MODE_PRIVATE);
     }
+
     @Override
     protected void onResume() {
         View decorView = getWindow().getDecorView();
@@ -37,12 +39,11 @@ public class SplashActivity extends AppCompatActivity {
                 // Do first run stuff here then set 'firstrun' as false
                 // start  DataActivity because its your app first run
                 // using the following line to edit/commit prefs
-                prefs.edit().putBoolean("firstrun", false).commit();
-                startActivity(new Intent(this , FirstActivity.class));
+                prefs.edit().putBoolean("firstrun", false).apply();
+                startActivity(new Intent(this, FirstActivity.class));
                 finish();
-            }
-            else {
-                startActivity(new Intent(this , MainActivity.class));
+            } else {
+                startActivity(new Intent(this, MainActivity.class));
                 finish();
             }
         }, 600);

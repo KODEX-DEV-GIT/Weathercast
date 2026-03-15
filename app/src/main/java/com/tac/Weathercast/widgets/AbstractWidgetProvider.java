@@ -13,10 +13,14 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.widget.RemoteViews;
+
+import com.tac.Weathercast.R;
+import com.tac.Weathercast.activities.MainActivity;
+import com.tac.Weathercast.models.Weather;
+import com.tac.Weathercast.utils.UnitConvertor;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -25,12 +29,6 @@ import java.text.DecimalFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
-
-import com.tac.Weathercast.BuildConfig;
-import com.tac.Weathercast.activities.MainActivity;
-import com.tac.Weathercast.R;
-import com.tac.Weathercast.models.Weather;
-import com.tac.Weathercast.utils.UnitConvertor;
 
 public abstract class AbstractWidgetProvider extends AppWidgetProvider {
     protected static final long DURATION_MINUTE = TimeUnit.SECONDS.toMillis(30);
@@ -142,7 +140,7 @@ public abstract class AbstractWidgetProvider extends AppWidgetProvider {
             }
 
             String description = reader.optJSONArray("weather").getJSONObject(0).getString("description");
-            description = description.substring(0,1).toUpperCase() + description.substring(1);
+            description = description.substring(0, 1).toUpperCase() + description.substring(1);
 
             Weather widgetWeather = new Weather();
             widgetWeather.setCity(reader.getString("name"));
@@ -187,7 +185,7 @@ public abstract class AbstractWidgetProvider extends AppWidgetProvider {
     }
 
     protected void setTheme(Context context, RemoteViews remoteViews) {
-        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("transparentWidget", false)){
+        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("transparentWidget", false)) {
             remoteViews.setInt(R.id.widgetRoot, "setBackgroundResource", R.drawable.widget_card_transparent);
             return;
         }
@@ -214,13 +212,13 @@ public abstract class AbstractWidgetProvider extends AppWidgetProvider {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         long now = new Date().getTime();
         long nextUpdate = now + DURATION_MINUTE - now % DURATION_MINUTE;
-        if (BuildConfig.DEBUG) {
-            Log.v(this.getClass().getSimpleName(), "Next widget update: " +
-                    android.text.format.DateFormat.getTimeFormat(context).format(new Date(nextUpdate)));
-        }
-        if (Build.VERSION.SDK_INT >= 19) {
+//        if (BuildConfig.DEBUG) {
+        Log.v(this.getClass().getSimpleName(), "Next widget update: " +
+                android.text.format.DateFormat.getTimeFormat(context).format(new Date(nextUpdate)));
+//        }
+        try {
             alarmManager.setExact(AlarmManager.RTC, nextUpdate, getTimeIntent(context));
-        } else {
+        } catch (SecurityException e) {
             alarmManager.set(AlarmManager.RTC, nextUpdate, getTimeIntent(context));
         }
     }
@@ -233,6 +231,6 @@ public abstract class AbstractWidgetProvider extends AppWidgetProvider {
     protected PendingIntent getTimeIntent(Context context) {
         Intent intent = new Intent(context, this.getClass());
         intent.setAction(ACTION_UPDATE_TIME);
-        return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_CANCEL_CURRENT);
+        return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

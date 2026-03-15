@@ -140,4 +140,5 @@
     <string name="rain">Regn</string>
     <string name="temperature">Temperatur</string>
     <string name="action_graphs">Grafer</string>
+    <string name="menu">menu</string>
 </resources>

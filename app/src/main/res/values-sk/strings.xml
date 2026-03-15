@@ -120,4 +120,5 @@
     <string name="rain">Dážď</string>
     <string name="temperature">Teplota</string>
     <string name="action_graphs">Grafy</string>
+    <string name="menu">menu</string>
 </resources>

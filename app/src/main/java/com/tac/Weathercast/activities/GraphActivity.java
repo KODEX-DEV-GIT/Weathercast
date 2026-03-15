@@ -6,8 +6,10 @@ import android.graphics.DashPathEffect;
 import android.graphics.Paint;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.design.widget.Snackbar;
-import android.support.v7.widget.Toolbar;
+
+//import com.db.williamchart.view.LineChartView;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.widget.TextView;
 
@@ -119,8 +121,8 @@ public class GraphActivity extends BaseActivity {
             dataset.addPoint(getDateLabel(weatherList.get(i), i), temperature);
         }
         dataset.setSmooth(false);
-        dataset.setColor(Color.parseColor("#FF5722"));
-        dataset.setThickness(4);
+//        dataset.setColor(Color.parseColor("#FF5722"));
+//        dataset.setThickness(4);
 
         lineChartView.addData(dataset);
 
@@ -131,13 +133,13 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
-        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
+//        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) (Math.round(minTemp)) - 1, (int) (Math.round(maxTemp)) + 1);
+//        lineChartView.setAxisBorderValues((int) (Math.round(minTemp)) - 1, (int) (Math.round(maxTemp)) + 1);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
-        lineChartView.setLabelsColor(Color.parseColor(labelColor));
+//        lineChartView.setLabelsColor(Color.parseColor(labelColor));
 
         lineChartView.show();
     }
@@ -161,8 +163,8 @@ public class GraphActivity extends BaseActivity {
             dataset.addPoint(getDateLabel(weatherList.get(i), i), rain);
         }
         dataset.setSmooth(false);
-        dataset.setColor(Color.parseColor("#2196F3"));
-        dataset.setThickness(4);
+//        dataset.setColor(Color.parseColor("#2196F3"));
+//        dataset.setThickness(4);
 
         lineChartView.addData(dataset);
 
@@ -173,13 +175,13 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
-        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
+//        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues(0, (int) (Math.round(maxRain)) + 1);
+//        lineChartView.setAxisBorderValues(0, (int) (Math.round(maxRain)) + 1);
         lineChartView.setStep(1);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
-        lineChartView.setLabelsColor(Color.parseColor(labelColor));
+//        lineChartView.setLabelsColor(Color.parseColor(labelColor));
 
         lineChartView.show();
     }
@@ -203,8 +205,8 @@ public class GraphActivity extends BaseActivity {
             dataset.addPoint(getDateLabel(weatherList.get(i), i), pressure);
         }
         dataset.setSmooth(true);
-        dataset.setColor(Color.parseColor("#4CAF50"));
-        dataset.setThickness(4);
+//        dataset.setColor(Color.parseColor("#4CAF50"));
+//        dataset.setThickness(4);
 
         lineChartView.addData(dataset);
 
@@ -215,13 +217,13 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
-        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
+//        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) minPressure - 1, (int) maxPressure + 1);
+//        lineChartView.setAxisBorderValues((int) minPressure - 1, (int) maxPressure + 1);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
-        lineChartView.setLabelsColor(Color.parseColor(labelColor));
+//        lineChartView.setLabelsColor(Color.parseColor(labelColor));
 
         lineChartView.show();
     }
@@ -250,8 +252,8 @@ public class GraphActivity extends BaseActivity {
             dataset.addPoint(getDateLabel(weatherList.get(i), i), windSpeed);
         }
         dataset.setSmooth(false);
-        dataset.setColor(Color.parseColor(graphLineColor));
-        dataset.setThickness(4);
+//        dataset.setColor(Color.parseColor(graphLineColor));
+//        dataset.setThickness(4);
 
         lineChartView.addData(dataset);
 
@@ -262,13 +264,13 @@ public class GraphActivity extends BaseActivity {
         paint.setColor(Color.parseColor(lineColor));
         paint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
         paint.setStrokeWidth(1);
-        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
+//        lineChartView.setGrid(ChartView.GridType.HORIZONTAL, paint);
         lineChartView.setBorderSpacing(Tools.fromDpToPx(10));
-        lineChartView.setAxisBorderValues((int) minWindSpeed - 1, (int) maxWindSpeed + 1);
+//        lineChartView.setAxisBorderValues((int) minWindSpeed - 1, (int) maxWindSpeed + 1);
         lineChartView.setStep(2);
         lineChartView.setXAxis(false);
         lineChartView.setYAxis(false);
-        lineChartView.setLabelsColor(Color.parseColor(labelColor));
+//        lineChartView.setLabelsColor(Color.parseColor(labelColor));
 
         lineChartView.show();
     }

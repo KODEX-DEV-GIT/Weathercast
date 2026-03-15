@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
-    android:paddingBottom="16dp"
-    android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
 
     <View
         android:id="@+id/lineView"
@@ -19,72 +19,75 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="16dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/itemDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="16:00"
                 android:textColor="?android:textColorPrimary"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="16:00" />
 
             <TextView
                 android:id="@+id/itemDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="No data"
                 android:layout_marginTop="5dp"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                tools:text="No data" />
 
             <TextView
                 android:id="@+id/itemWind"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                tools:text="Wind: 0 m/s"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                tools:text="Wind: 0 m/s" />
 
             <TextView
                 android:id="@+id/itemPressure"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="Pressure: 0 hpa"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                tools:text="Pressure: 0 hpa" />
 
             <TextView
                 android:id="@+id/itemHumidity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="Humidity: 0 %"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                tools:text="Humidity: 0 %" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/itemIcon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
-            android:layout_alignParentTop="true"
-            android:layout_marginRight="16dp"
             android:layout_marginTop="16dp"
+            android:layout_marginRight="16dp"
             android:layout_weight="1"
-            tools:text="o"
-            android:textSize="28sp" />
+            android:textSize="28sp"
+            tools:text="o" />
 
         <TextView
             android:id="@+id/itemTemperature"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            tools:text="0 °C"
-            android:textSize="18sp"
-            android:layout_marginTop="18dp"
             android:layout_below="@+id/itemIcon"
+            android:layout_alignEnd="@+id/itemIcon"
             android:layout_alignRight="@+id/itemIcon"
-            android:layout_alignEnd="@+id/itemIcon" />
+            android:layout_marginTop="18dp"
+            android:textSize="18sp"
+            tools:text="0 °C" />
     </RelativeLayout>
 </LinearLayout>
