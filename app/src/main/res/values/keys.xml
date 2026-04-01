@@ -7,6 +7,6 @@
     <string name="admob_banner_id" translatable="false">ca-app-pub-4239528192908800/2802400768</string>
     <string name="admob_interstitial_id" translatable="false">ca-app-pub-4239528192908800/4815288180</string>
 
-    <string name="facebook_app_id">1314828660476900</string>
-    <string name="facebook_client_token">7d60fcb93ed0fb3938018738eea5608f</string>
+    <string name="facebook_app_id">890428060656429</string>
+    <string name="facebook_client_token">7cb4689cd0bdfabf38b340b48953a9b1</string>
 </resources>
