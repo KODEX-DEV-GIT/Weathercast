@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#F4B400 </color>
-    <color name="colorPrimaryDark">#f4b400</color>
-    <color name="colorAccent">#f4b400</color>
+    <color name="colorPrimary">#0F172A</color>
+    <color name="colorPrimaryDark">#020617</color>
+    <color name="colorAccent">#38BDF8</color>
     <color name="colorBackground">@android:color/transparent</color>
-    <color name="colorBackgroundDefault">#fafafa</color>
-    <color name="colorTintedBackground">#cdcdcd</color>
+    <color name="colorBackgroundDefault">#0F172A</color>
+    <color name="colorTintedBackground">#1E293B</color>
 
-    <color name="darkTheme_colorPrimary">#F4B400   </color>
-    <color name="darkTheme_colorPrimaryDark">#f4b400</color>
-    <color name="darkTheme_colorAccent">#F4B400</color>
-    <color name="darkTheme_colorBackground">#303030</color>
-    <color name="darkTheme_colorTintedBackground">#424242</color>
+    <color name="darkTheme_colorPrimary">#020617</color>
+    <color name="darkTheme_colorPrimaryDark">#000000</color>
+    <color name="darkTheme_colorAccent">#38BDF8</color>
+    <color name="darkTheme_colorBackground">#020617</color>
+    <color name="darkTheme_colorTintedBackground">#0F172A</color>
 
-    <color name="blackTheme_colorPrimary">#F4B400  </color>
-    <color name="blackTheme_colorPrimaryDark">#f4b400</color>
-    <color name="blackTheme_colorAccent">#F4B400   </color>
+    <color name="blackTheme_colorPrimary">#020617</color>
+    <color name="blackTheme_colorPrimaryDark">#000000</color>
+    <color name="blackTheme_colorAccent">#38BDF8</color>
     <color name="blackTheme_colorBackground">#000000</color>
-    <color name="blackTheme_colorTintedBackground">#303030</color>
+    <color name="blackTheme_colorTintedBackground">#020617</color>
 
     <color name="classic_colorPrimary">#607d8b</color>
     <color name="classic_colorPrimaryDark">#455a64</color>
