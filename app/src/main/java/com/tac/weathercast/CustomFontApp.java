@@ -7,8 +7,8 @@ import com.facebook.ads.AudienceNetworkAds;
 
 
 public class CustomFontApp extends Application {
-    String APP_ID = "h69c0ea72e9d18";
-    String APP_KEY = "a5ce018de1bb4b2c5ce1a0a353000d33d";
+//    String APP_ID = "h69c0ea72e9d18";
+//    String APP_KEY = "a5ce018de1bb4b2c5ce1a0a353000d33d";
 
     //    Weathercast
 //    facebook_app_id:890428060656429
@@ -23,8 +23,8 @@ public class CustomFontApp extends Application {
         com.google.android.gms.ads.MobileAds.initialize(this, initializationStatus -> {
         });
 
-        AudienceNetworkAds.initialize(this);
-
-        ATSDK.init(this, APP_ID, APP_KEY);
+//        AudienceNetworkAds.initialize(this);
+//
+//        ATSDK.init(this, APP_ID, APP_KEY);
     }
 }

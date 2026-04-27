@@ -572,8 +572,11 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
     @SuppressLint("SetTextI18n")
     private void updateTodayWeatherUI() {
+        if (destroyed || todayWeather == null) {
+            return;
+        }
         try {
-            if (todayWeather.getCountry().isEmpty()) {
+            if (todayWeather.getCountry() == null || todayWeather.getCountry().isEmpty()) {
                 preloadWeather();
                 return;
             }
@@ -588,50 +591,80 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
         SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(MainActivity.this);
 
-        // Temperature
-        float temperature = UnitConvertor.convertTemperature(Float.parseFloat(todayWeather.getTemperature()), sp);
-        if (sp.getBoolean("temperatureInteger", false)) {
-            temperature = Math.round(temperature);
-        }
-
-        // Rain
-        double rain = Double.parseDouble(todayWeather.getRain());
-        String rainString = UnitConvertor.getRainString(rain, sp);
-
-        // Wind
-        double wind;
         try {
-            wind = Double.parseDouble(todayWeather.getWind());
+            // Temperature
+            String tempStr = todayWeather.getTemperature();
+            float temperature = 0;
+            if (tempStr != null && !tempStr.isEmpty()) {
+                temperature = UnitConvertor.convertTemperature(Float.parseFloat(tempStr), sp);
+            }
+            if (sp.getBoolean("temperatureInteger", false)) {
+                temperature = Math.round(temperature);
+            }
+
+            // Rain
+            String rainVal = todayWeather.getRain();
+            double rain = 0;
+            if (rainVal != null && !rainVal.isEmpty()) {
+                rain = Double.parseDouble(rainVal);
+            }
+            String rainString = UnitConvertor.getRainString(rain, sp);
+
+            // Wind
+            double wind = 0;
+            String windStr = todayWeather.getWind();
+            if (windStr != null && !windStr.isEmpty()) {
+                try {
+                    wind = Double.parseDouble(windStr);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            wind = UnitConvertor.convertWind(wind, sp);
+
+            // Pressure
+            double pressure = 0;
+            String pressStr = todayWeather.getPressure();
+            if (pressStr != null && !pressStr.isEmpty()) {
+                pressure = UnitConvertor.convertPressure((float) Double.parseDouble(pressStr), sp);
+            }
+
+            todayTemperature.setText(new DecimalFormat("0.#").format(temperature) + "\u00b0");
+            
+            String description = todayWeather.getDescription();
+            if (description != null && description.length() > 0) {
+                todayDescription.setText(description.substring(0, 1).toUpperCase() +
+                        description.substring(1) + rainString);
+            } else {
+                todayDescription.setText(rainString);
+            }
+
+            if (sp.getString("speedUnit", "m/s").equals("bft")) {
+                todayWind.setText(
+                        UnitConvertor.getBeaufortName((int) wind) +
+                                (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
+            } else {
+                todayWind.setText(new DecimalFormat("0.0").format(wind) + " " +
+                        localize(sp, "speedUnit", "m/s") +
+                        (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
+            }
+            todayPressure.setText(new DecimalFormat("0.0").format(pressure) + " " +
+                    localize(sp, "pressureUnit", "hPa"));
+            todayHumidity.setText((todayWeather.getHumidity() != null ? todayWeather.getHumidity() : "0") + " %");
+            
+            if (todayWeather.getSunrise() != null) {
+                todaySunrise.setText(timeFormat.format(todayWeather.getSunrise()));
+            }
+            if (todayWeather.getSunset() != null) {
+                todaySunset.setText(timeFormat.format(todayWeather.getSunset()));
+            }
+            
+            citytool = findViewById(R.id.citytool);
+            citytool.setText(city);
+            checkWeather();
         } catch (Exception e) {
             e.printStackTrace();
-            wind = 0;
         }
-        wind = UnitConvertor.convertWind(wind, sp);
-
-        // Pressure
-        double pressure = UnitConvertor.convertPressure((float) Double.parseDouble(todayWeather.getPressure()), sp);
-
-        todayTemperature.setText(new DecimalFormat("0.#").format(temperature) + "\u00b0");
-        todayDescription.setText(todayWeather.getDescription().substring(0, 1).toUpperCase() +
-                todayWeather.getDescription().substring(1) + rainString);
-
-        if (sp.getString("speedUnit", "m/s").equals("bft")) {
-            todayWind.setText(
-                    UnitConvertor.getBeaufortName((int) wind) +
-                            (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
-        } else {
-            todayWind.setText(new DecimalFormat("0.0").format(wind) + " " +
-                    localize(sp, "speedUnit", "m/s") +
-                    (todayWeather.isWindDirectionAvailable() ? " " + getWindDirectionString(sp, this, todayWeather) : ""));
-        }
-        todayPressure.setText(new DecimalFormat("0.0").format(pressure) + " " +
-                localize(sp, "pressureUnit", "hPa"));
-        todayHumidity.setText(todayWeather.getHumidity() + " %");
-        todaySunrise.setText(timeFormat.format(todayWeather.getSunrise()));
-        todaySunset.setText(timeFormat.format(todayWeather.getSunset()));
-        citytool = findViewById(R.id.citytool);
-        citytool.setText(city);
-        checkWeather();
         todayIcon.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -1326,6 +1359,9 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
     }
 
     private void checkWeather() {
+        if (todayWeather == null || todayWeather.getDescription() == null) {
+            return;
+        }
         String cond = todayWeather.getDescription().toLowerCase();
         String time = getTimeFromAndroid();
         if (cond.contains("thunderstorm")) {

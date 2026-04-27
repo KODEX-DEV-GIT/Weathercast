@@ -5,7 +5,7 @@ apply plugin: 'kotlin-android'
 android {
     compileSdk 36
     defaultConfig {
-        applicationId "com.toa.s.weather"
+        applicationId "com.kodex.s.weather"
         minSdk 28
         //noinspection ExpiringTargetSdkVersion
         targetSdk 36
