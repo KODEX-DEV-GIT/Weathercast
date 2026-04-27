@@ -18,7 +18,7 @@ import com.tac.weathercast.activities.MainActivity;
 import com.tac.weathercast.utils.UnitConvertor;
 
 public class DashClockWeatherExtension extends DashClockExtension {
-    private static final Uri URI_BASE = Uri.parse("content://com.tac.weathercast.authority");
+    private static final Uri URI_BASE = Uri.parse("content://com.kodex.weathercast.authority");
     private static final String UPDATE_URI_PATH_SEGMENT = "dashclock/update";
 
     @Override

@@ -3,13 +3,14 @@ package com.tac.weathercast.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatButton;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
 
 import com.tac.weathercast.R;
 
@@ -27,16 +28,16 @@ public class FirstActivity extends AppCompatActivity {
         setContentView(R.layout.activity_first);
 
 
-        btn=findViewById(R.id.pixelbutton);
-        prgtext=findViewById(R.id.progresstext);
-        piximage=findViewById(R.id.pixelimage);
-        TextView intro=findViewById(R.id.intro);
-        TextView hi=findViewById(R.id.hello);
+        btn = findViewById(R.id.pixelbutton);
+        prgtext = findViewById(R.id.progresstext);
+        piximage = findViewById(R.id.pixelimage);
+        TextView intro = findViewById(R.id.intro);
+        TextView hi = findViewById(R.id.hello);
 
-        final Animation an = AnimationUtils.loadAnimation(getBaseContext(),R.anim.fadein);
-        final Animation fade = AnimationUtils.loadAnimation(getBaseContext(),R.anim.fade);
-        final Animation fadef = AnimationUtils.loadAnimation(getBaseContext(),R.anim.fadefirst);
-        final Animation fadebut = AnimationUtils.loadAnimation(getBaseContext(),R.anim.fadebutton);
+        final Animation an = AnimationUtils.loadAnimation(getBaseContext(), R.anim.fadein);
+        final Animation fade = AnimationUtils.loadAnimation(getBaseContext(), R.anim.fade);
+        final Animation fadef = AnimationUtils.loadAnimation(getBaseContext(), R.anim.fadefirst);
+        final Animation fadebut = AnimationUtils.loadAnimation(getBaseContext(), R.anim.fadebutton);
         hi.startAnimation(fadef);
         new Handler().postDelayed(() -> {
         }, 4000);
@@ -49,14 +50,12 @@ public class FirstActivity extends AppCompatActivity {
 
         btn.setOnClickListener(v -> {
 
-                Intent i = new Intent(FirstActivity.this, LoadingActivity.class);
-                startActivity(i);
-                finish();
+            Intent i = new Intent(FirstActivity.this, LoadingActivity.class);
+            startActivity(i);
+            finish();
         });
 
     }
-
-
 
 
     @Override

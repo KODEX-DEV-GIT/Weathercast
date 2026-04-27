@@ -135,7 +135,7 @@
 
         <provider
             android:name="com.tac.weathercast.utils.StubContentProvider"
-            android:authorities="com.tac.weathercast.authority"
+            android:authorities="com.kodex.weathercast.authority"
             android:exported="false" />
 
     </application>
