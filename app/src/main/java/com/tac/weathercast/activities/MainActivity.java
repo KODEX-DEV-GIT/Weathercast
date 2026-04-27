@@ -677,8 +677,11 @@ public class MainActivity extends BaseActivity implements LocationListener, Chec
 
 
     private void updateUVIndexUI() {
+        if (todayWeather == null) {
+            return;
+        }
         try {
-            if (todayWeather.getCountry().isEmpty()) {
+            if (todayWeather.getCountry() == null || todayWeather.getCountry().isEmpty()) {
                 return;
             }
         } catch (Exception e) {

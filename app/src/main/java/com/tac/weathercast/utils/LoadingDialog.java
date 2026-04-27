@@ -53,20 +53,51 @@ public class LoadingDialog {
     }
 
     public void show() {
-        if (dialog != null && !dialog.isShowing()) {
-            dialog.show();
+        try {
+            if (dialog != null && !dialog.isShowing()) {
+                Context context = dialog.getContext();
+                if (context instanceof android.app.Activity) {
+                    android.app.Activity activity = (android.app.Activity) context;
+                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                        dialog.show();
+                    }
+                } else {
+                    dialog.show();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
     public void hide() {
-        if (dialog != null && dialog.isShowing()) {
-            dialog.hide();
+        try {
+            if (dialog != null && dialog.isShowing()) {
+                dialog.hide();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
     public void dismiss() {
-        if (dialog != null && dialog.isShowing()) {
-            dialog.dismiss();
+        try {
+            if (dialog != null && dialog.isShowing()) {
+                Context context = dialog.getContext();
+                if (context instanceof android.app.Activity) {
+                    android.app.Activity activity = (android.app.Activity) context;
+                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                        dialog.dismiss();
+                    }
+                } else {
+                    dialog.dismiss();
+                }
+            }
+        } catch (IllegalArgumentException e) {
+            // View not attached to window manager
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

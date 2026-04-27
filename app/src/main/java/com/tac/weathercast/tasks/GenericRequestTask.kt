@@ -115,6 +115,9 @@ abstract class GenericRequestTask(
     }
 
     protected open fun onPostExecute(output: TaskOutput) {
+        if (activity.isFinishing || activity.isDestroyed) {
+            return
+        }
         if (loading == 1) {
             progressDialog.dismiss()
         }
